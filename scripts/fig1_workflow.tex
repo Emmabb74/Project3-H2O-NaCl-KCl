@@ -1,0 +1,27 @@
+% fig1_workflow.tex  -  Figure 1 (modeling workflow), standalone version.
+% The same TikZ code is inside Project3_Report.tex (Figures section).
+% Compile:  pdflatex fig1_workflow.tex   ->  fig1_workflow.pdf
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[version=4]{mhchem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\begin{document}
+\begin{tikzpicture}[node distance=1.1cm and 1.3cm, every node/.style={font=\small},
+ box/.style={draw,rounded corners,align=center,minimum height=1cm,fill=blue!6},
+ dat/.style={draw,align=center,fill=orange!10,minimum height=0.9cm},
+ >={Stealth}]
+\node[box] (feed) {FEED\\55.508 kmol/h H$_2$O\\+ $m_{\rm NaCl}$, $m_{\rm KCl}$ kmol/h};
+\node[box,right=of feed] (fl) {Flash2 B1\\(a) 25 $^\circ$C, 1 atm\\(b) 1 atm, $\beta_V=0$};
+\node[box,right=of fl] (out) {LIQUID: GMTRUE, MAPP\\$\Rightarrow\gamma_\pm,\ a_w,\ \phi$\\plateau $\Rightarrow m_{sat}$; $T_b\Rightarrow$ BPE};
+\draw[->,thick] (feed)--(fl); \draw[->,thick] (fl)--(out);
+\node[box,above=0.9cm of fl,fill=green!8] (chem) {Chemistry GLOBAL: \ce{NaCl -> Na+ + Cl-}, \ce{KCl -> K+ + Cl-}\\
+\ce{NaCl(s) <=> Na+ + Cl-}, \ce{KCl(s) <=> K+ + Cl-} ($K_{sp}$, mole-fraction basis)};
+\node[box,below=0.9cm of fl,fill=green!8] (meth) {Property method: ENRTL-RK or PITZER\\Sensitivity S-1\ldots S-6 (Table 2)};
+\draw[->] (chem)--(fl); \draw[->] (meth)--(fl);
+\node[dat,below=1.0cm of meth,xshift=-4.2cm] (drs) {Aspen DRS: NACLGAM (ENRTL-RK)\\PITNACL, PITKCL (PITZER)};
+\node[dat] (xl) at (out |- drs) {Excel workbook: comparison\\with Hamer \& Wu, Thomsen, Hakuta};
+\draw[->] (out)--(xl); \draw[->,dashed] (drs.north) |- (meth.west);
+\end{tikzpicture}
+\end{document}
