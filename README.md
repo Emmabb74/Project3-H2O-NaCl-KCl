@@ -17,9 +17,11 @@ NaCl + KCl solubility (25 °C) and boiling point elevation (1 atm).
 | `scripts/make_figures.py` | Draws Figures 2–5 of the report from `data.json`. |
 | `scripts/fig1_workflow.tex` | LaTeX (TikZ) source of Figure 1, the Aspen Plus workflow. |
 | `figures/` | Figures 1–5 as PDF and PNG. |
-| `tools/workbook/` | Python scripts used to update and clean the workbook (see below). Not needed to make the figures. |
 
-The Aspen Plus files (`.apwz`) are submitted with the report.
+All model results were calculated in Aspen Plus V11, including the parameter regressions
+(Data Regression System cases NACLGAM, PITNACL and PITKCL). The Aspen Plus files (`.apwz`) are
+submitted with the report. The Python code here only reads the workbook and draws the figures;
+it does not calculate or fit anything.
 
 ## Figures
 
@@ -43,20 +45,6 @@ pdflatex -output-directory figures scripts/fig1_workflow.tex     # optional, Fig
 ```
 
 The figures produced this way are identical to the ones in the report.
-
-## Workbook tools (`tools/workbook/`)
-
-These scripts record how the workbook was updated after the Pitzer regression and then cleaned.
-They use LibreOffice through its Python interface (`python3-uno`), which keeps the formulas and
-charts of the workbook.
-
-| Script | Purpose |
-|---|---|
-| `build_regression_data.py` | Final Aspen results (runs S-1 to S-6 with the regressed Pitzer parameters, regressions PITNACL and PITKCL) and the cells where they go → `regression_cells.json` |
-| `update_workbook.py` | Writes `regression_cells.json` into the workbook |
-| `clean_workbook.py` | Removes sheets not needed for the report, adds the `Contents` sheet |
-| `fix_chart_titles.py` | Restores the chart legend names after LibreOffice saves the file |
-| `export_charts.py` | Exports the workbook charts to PNG/SVG for a visual check |
 
 ## Data sources
 
